@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="workspace" aria-label="Todo workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Todo App</p>
+          <h1>Tasks</h1>
+        </div>
+        <button class="icon-button" id="refreshButton" type="button" aria-label="Refresh tasks" title="Refresh tasks">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </header>
+
+      <form class="task-form" id="taskForm">
+        <label class="sr-only" for="taskInput">Task</label>
+        <input id="taskInput" name="task" type="text" maxlength="100" placeholder="Add a task" autocomplete="off" required>
+        <button type="submit">Add</button>
+      </form>
+
+      <div class="filters" role="tablist" aria-label="Task filters">
+        <button class="filter-button active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-button" type="button" data-filter="active" role="tab" aria-selected="false">Active</button>
+        <button class="filter-button" type="button" data-filter="done" role="tab" aria-selected="false">Done</button>
+      </div>
+
+      <section class="summary" aria-live="polite">
+        <span id="totalCount">0 tasks</span>
+        <span id="openCount">0 open</span>
+      </section>
+
+      <section class="state-panel hidden" id="emptyState">
+        <h2>No tasks yet</h2>
+        <p>Add your first task above.</p>
+      </section>
+
+      <ul class="task-list" id="taskList" aria-label="Todo list"></ul>
+
+      <p class="status-line" id="statusLine" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <template id="taskTemplate">
+    <li class="task-item">
+      <label class="check-wrap">
+        <input class="task-check" type="checkbox">
+        <span class="fake-check" aria-hidden="true"></span>
+      </label>
+      <input class="task-title" maxlength="100">
+      <button class="delete-button" type="button" aria-label="Delete task" title="Delete task">
+        <span aria-hidden="true">×</span>
+      </button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
